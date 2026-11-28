@@ -1,0 +1,38 @@
+{
+    "name": "claude devcontainer",
+    "image": "mcr.microsoft.com/devcontainers/base:3.0.14-ubuntu26.04",
+    "forwardPorts": [
+        6080
+    ],
+    "remoteUser": "vscode",
+    "updateRemoteUserUID": true,
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+    },
+    "mounts": [
+        {
+            "source": "devcontainer-home",
+            "target": "/home/vscode",
+            "type": "volume"
+        }
+    ],
+    "workspaceMount": "source=${localWorkspaceFolder}/.workspace,target=/workspace,type=bind,consistency=cached",
+    "workspaceFolder": "/workspace",
+    "runArgs": [
+        "--add-host",
+        "host.container.internal:host-gateway"
+    ],
+    "shutdownAction": "stopContainer",
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2.7.2": {
+            "upgradePackages": true
+        },
+        "ghcr.io/devcontainers-extra/features/mise:1.0.0": {
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/node:2.1.2": {
+            "version": "lts"
+        },
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1.0.5": {}
+    }
+}
