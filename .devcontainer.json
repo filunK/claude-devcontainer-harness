@@ -1,6 +1,9 @@
 {
     "name": "claude devcontainer",
     "image": "mcr.microsoft.com/devcontainers/base:3.0.14-ubuntu26.04",
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/share/mise/shims:${containerEnv:PATH}"
+  },
     "forwardPorts": [
         6080
     ],
