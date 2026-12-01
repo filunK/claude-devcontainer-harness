@@ -10,7 +10,8 @@
     "remoteUser": "vscode",
     "updateRemoteUserUID": true,
     "containerEnv": {
-        "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+        "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+        "DISABLE_AUTOUPDATER": "1"
     },
     "mounts": [
         {
