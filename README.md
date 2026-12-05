@@ -5,24 +5,15 @@ Devcontainer harness for Claude code
 ## CLI
 
 ```bash
-# build
-devcontainer build
+$ mise tasks
+Name                        Description
+devcontainer:build          Build Devcontainer
+devcontainer:build:nocache  Build Devcontainer WITHOUT cache
+devcontainer:up             Boot Devcontainer
+devcontainer:status         Chec Status for Devcontainer
+devcontainer:bash           Run BASH in Devcontainer
+devcontainer:stop           Stop Devcontainer
+devcontainer:down           Shutdown Devcontainer
 
-# build without cache\
-devcontainer build --no-cache
-
-# boot
-devcontainer up
-
-# status
-docker container ps -a --filter "label=devcontainer.local_folder=$(pwd)"
-
-# bash in devcontainer
-devcontainer exec bash
-
-# stop
-docker container stop $(docker container ps -q --filter "label=devcontainer.local_folder=$(pwd)")
-
-# down
-docker container rm -f $(docker container ps -aq --filter "label=devcontainer.local_folder=$(pwd)")
+$ mise tasks run <<task-name>>
 ```

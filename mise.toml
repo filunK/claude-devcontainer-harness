@@ -1,2 +1,30 @@
 [tools]
 devcontainer-cli = "0.91"
+
+[tasks."devcontainer:build"]
+description = "Build Devcontainer"
+run = "devcontainer build"
+
+[tasks."devcontainer:build:nocache"]
+description = "Build Devcontainer WITHOUT cache"
+run = "devcontainer build --no-cache"
+
+[tasks."devcontainer:up"]
+description = "Boot Devcontainer"
+run = "devcontainer up"
+
+[tasks."devcontainer:status"]
+description = "Chec Status for Devcontainer"
+run = "docker container ps -a --filter 'label=devcontainer.local_folder=/home/yishikawa/_workspace/unavailable-publishing'"
+
+[tasks."devcontainer:bash"]
+description = "Run BASH in Devcontainer"
+run = "devcontainer exec bash"
+
+[tasks."devcontainer:stop"]
+description = "Stop Devcontainer"
+run = "docker container stop"
+
+[tasks."devcontainer:down"]
+description = "Shutdown Devcontainer"
+run = "docker container rm -f"
