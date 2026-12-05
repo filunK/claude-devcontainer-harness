@@ -4,6 +4,7 @@
   "remoteEnv": {
     "PATH": "/home/vscode/.local/share/mise/shims:${containerEnv:PATH}"
   },
+  "appPort": ["6080:6080"],
     "forwardPorts": [
         6080
     ],
@@ -30,6 +31,9 @@
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2.7.2": {
             "upgradePackages": true
+        },
+        "ghcr.io/devcontainers/features/desktop-lite:1": {
+            "webPort": 6080
         },
         "ghcr.io/devcontainers-extra/features/mise:1.0.0": {
             "version": "latest"
